@@ -111,6 +111,7 @@ export const translations = {
       viewGithub: 'View source on GitHub',
       viewDemo: 'View live demo',
       previewAlt: 'project preview',
+      previewFallback: 'Preview coming soon',
       galleryLabel: 'Selected projects gallery',
       indexNav: 'Project index',
       prev: 'Previous project',
@@ -119,11 +120,23 @@ export const translations = {
       techLabel: 'Technologies used',
       projectLabel: 'Project',
       more: 'More work on GitHub',
+      categories: {
+        firstAid: 'First aid',
+        coffee: 'Coffee',
+        wellbeing: 'Mental health',
+        floral: 'Floral boutique',
+        career: 'CV analysis',
+        tulips: 'Tulips',
+        portfolio: 'Portfolio'
+      },
       descriptions: {
-        matchmycv: 'An AI-powered CV analysis application built to help job seekers optimize their resumes using intelligent keyword matching.',
-        edufanor: 'An educational platform focused on first-aid learning and emergency awareness for young people and volunteers.',
-        nebras: 'A stylish, responsive coffee shop web application with dynamic category filtering and shopping cart state management.',
-        bloom: 'A modern, responsive web showcase for a boutique flower store featuring curated catalog cards and intuitive filter systems.'
+        edufanor: 'A first-aid learning platform with structured courses, emergency guidance, and a premium, welcoming interface.',
+        nebras: 'A coffee-shop website with a warm, expressive soft-girl aesthetic.',
+        maladh: 'A calm, bilingual mental-health self-assessment app built around the clinically validated CES-D screening tool, with empathy and privacy at its core.',
+        igeddign: 'A luxury floral boutique in Casablanca, pairing editorial arrangements with handcrafted bouquets and same-day delivery.',
+        matchmycv: 'An AI-powered CV analysis app that helps job seekers optimize their resumes through intelligent keyword matching.',
+        harawkan: 'An exclusive tulip boutique experience with variety spotlights, daily care tips, and a virtual bouquet builder.',
+        nouraPortfolio: 'A personal portfolio with a dev-girl aesthetic, showcasing responsive, interactive web work.'
       }
     },
     contact: {
@@ -275,6 +288,7 @@ export const translations = {
       viewGithub: 'عرض المصدر على GitHub',
       viewDemo: 'زيارة العرض المباشر',
       previewAlt: 'معاينة المشروع',
+      previewFallback: 'المعاينة قريباً',
       galleryLabel: 'معرض المشاريع المختارة',
       indexNav: 'فهرس المشاريع',
       prev: 'المشروع السابق',
@@ -283,11 +297,23 @@ export const translations = {
       techLabel: 'التقنيات المستخدمة',
       projectLabel: 'مشروع',
       more: 'المزيد على GitHub',
+      categories: {
+        firstAid: 'الإسعافات الأولية',
+        coffee: 'مقهى',
+        wellbeing: 'الصحة النفسية',
+        floral: 'زهور فاخرة',
+        career: 'تحليل السيرة الذاتية',
+        tulips: 'توليب',
+        portfolio: 'معرض أعمال'
+      },
       descriptions: {
+        edufanor: 'منصة تعليمية للإسعافات الأولية، تجمع دورات منظمة وإرشادات للطوارئ بواجهة أنيقة ومرحّبة.',
+        nebras: 'موقع مقهى بهوية دافئة ومميزة بروح «الفتاة المطوّرة».',
+        maladh: 'تطبيق هادئ ثنائي اللغة لتقييم الصحة النفسية، مبني على أداة CES-D المعتمدة سريرياً، مع اهتمام بالتعاطف والخصوصية.',
+        igeddign: 'متجر زهور فاخر في الدار البيضاء، يجمع بين التنسيقات الإبداعية والباقات المصنوعة يدوياً والتوصيل في اليوم نفسه.',
         matchmycv: 'تطبيق لتحليل السير الذاتية بالذكاء الاصطناعي، يساعد الباحثين عن عمل على تحسين سيرهم عبر مطابقة الكلمات المفتاحية الذكية.',
-        edufanor: 'منصة تعليمية تركّز على تعلّم الإسعافات الأولية والتوعية بالطوارئ للشباب والمتطوعين.',
-        nebras: 'تطبيق ويب أنيق ومتجاوب لمقهى، مع تصفية ديناميكية للفئات وإدارة لسلة التسوق.',
-        bloom: 'واجهة ويب حديثة ومتجاوبة لمتجر زهور، تتميّز ببطاقات كتالوج منسّقة ونظام تصفية سلس.'
+        harawkan: 'تجربة زهور توليب مميزة، تضم أبرز الأصناف ونصائح العناية اليومية ومُنشئ باقات افتراضي.',
+        nouraPortfolio: 'معرض أعمال شخصي بروح مطوّرة، يستعرض أعمال ويب متجاوبة وتفاعلية.'
       }
     },
     contact: {

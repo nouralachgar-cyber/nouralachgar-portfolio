@@ -1,138 +1,156 @@
-import React, { useRef } from 'react';
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
 import GithubMark from './GithubMark';
 
 const GITHUB_PROFILE = 'https://github.com/nouralachgar-cyber';
 
 const PROJECTS = [
   {
-    id: 'matchmycv',
-    title: 'MatchMyCV',
-    category: 'AI & Automation',
-    year: '2026',
-    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Gemini API'],
-    github: 'https://github.com/nouralachgar-cyber/ai-cv-analyzer',
-    demo: '',
-    art: 'cyan',
-    featured: true,
-  },
-  {
     id: 'edufanor',
     title: 'EduFanor',
-    category: 'Education',
-    year: '2026',
-    tags: ['React', 'Tailwind CSS', 'Vite'],
+    category: 'firstAid',
+    screenshot: '/images/web1.png',
     github: 'https://github.com/nouralachgar-cyber/EduFanor',
-    demo: 'https://edu-fanor.vercel.app',
-    art: 'blue',
+    demo: 'https://edu-fanor-client.vercel.app/',
   },
   {
     id: 'nebras',
     title: 'Nebras Coffee',
-    category: 'Hospitality',
-    year: '2026',
-    tags: ['JavaScript', 'HTML5', 'CSS3'],
-    github: '',
-    demo: '',
-    art: 'champagne',
+    category: 'coffee',
+    screenshot: '/images/web2.png',
+    github: 'https://github.com/nouralachgar-cyber/nebras-coffee',
+    demo: 'https://nebras-coffee.vercel.app/',
   },
   {
-    id: 'bloom',
-    title: 'BLOOM (Igeddigen)',
-    category: 'E-commerce',
-    year: '2026',
-    tags: ['React', 'Tailwind CSS'],
+    id: 'maladh',
+    title: 'Maladh',
+    category: 'wellbeing',
+    screenshot: '/images/web3.png',
+    github: 'https://github.com/nouralachgar-cyber/maladh',
+    demo: 'https://maladh-three.vercel.app/',
+  },
+  {
+    id: 'igeddign',
+    title: 'Igeddign',
+    category: 'floral',
+    screenshot: '/images/web4.png',
+    github: 'https://github.com/nouralachgar-cyber/Igeddign',
+    demo: 'https://igeddign.vercel.app/',
+  },
+  {
+    id: 'matchmycv',
+    title: 'MatchMyCv',
+    category: 'career',
+    screenshot: '/images/web5.png',
+    github: 'https://github.com/nouralachgar-cyber/MatchMyCv',
+    demo: 'https://match-my-cv-noura-lachgar.vercel.app/',
+  },
+  {
+    id: 'harawkan',
+    title: 'Harawkan Tulips',
+    category: 'tulips',
+    screenshot: '/images/web6.png',
     github: 'https://github.com/nouralachgar-cyber/harawkan-tulips',
-    demo: 'https://harawkan-tulips.vercel.app',
-    art: 'violet',
+    demo: 'https://harawkan-tulips.vercel.app/',
+  },
+  {
+    id: 'nouraPortfolio',
+    title: 'Noura Portfolio',
+    category: 'portfolio',
+    screenshot: '/images/web7.png',
+    github: 'https://github.com/nouralachgar-cyber/noura-portfolio',
+    demo: 'https://noura-portfolio-chi.vercel.app/',
   },
 ];
 
-function ProjectCard({ project, index, t, featured = false }) {
+const PROJECT_COUNT = String(PROJECTS.length).padStart(2, '0');
+
+function prefersReducedMotion() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function ProjectCard({ project, index, t }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const number = String(index + 1).padStart(2, '0');
   const description = t.projects.descriptions[project.id];
 
   return (
     <article
-      className={'project-card' + (featured ? ' project-card--feature' : '')}
+      className='project-card'
       data-reveal
-      style={{ '--reveal-delay': 120 + index * 90 + 'ms' }}
+      style={{ '--reveal-delay': `${120 + index * 70}ms` }}
     >
       <div className='project-media'>
-        <div className={`project-art project-art--${project.art}`} aria-hidden='true'>
-          <span className='project-art-grid' />
-          <span className='project-art-orbit' />
-          <span className='project-art-type'>{project.title}</span>
-        </div>
+        {imageFailed ? (
+          <div
+            className='project-fallback'
+            role='img'
+            aria-label={`${project.title} — ${t.projects.previewFallback}`}
+          >
+            <span className='project-fallback-grid' aria-hidden='true' />
+            <span className='project-fallback-num' aria-hidden='true' dir='ltr'>
+              {number}
+            </span>
+            <span className='project-fallback-title' aria-hidden='true'>
+              {project.title}
+            </span>
+            <span className='project-fallback-note' aria-hidden='true'>
+              {t.projects.previewFallback}
+            </span>
+          </div>
+        ) : (
+          <img
+            src={project.screenshot}
+            alt={`${project.title} — ${t.projects.previewAlt}`}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding='async'
+            onError={() => setImageFailed(true)}
+          />
+        )}
+
         <div className='project-overlay' aria-hidden='true' />
 
         <div className='project-media-top'>
-          <span className='project-index' aria-hidden='true' dir='ltr'>
-            0{index + 1}
+          <span className='project-index' dir='ltr' aria-hidden='true'>
+            {number}
           </span>
-          {featured ? (
-            <span className='project-badge'>
-              <span className='project-badge-dot' aria-hidden='true' />
-              {t.projects.featured}
-            </span>
-          ) : null}
-        </div>
-
-        <div className='project-media-bottom'>
-          <span className='project-category'>{project.category}</span>
-          <span className='project-year' dir='ltr'>
-            {project.year}
-          </span>
+          <span className='project-category'>{t.projects.categories[project.category]}</span>
         </div>
       </div>
 
       <div className='project-body'>
         <div className='project-title-row'>
           <h3 className='project-title'>{project.title}</h3>
+          <ArrowUpRight className='project-title-arrow' size={17} strokeWidth={1.7} aria-hidden='true' />
         </div>
 
         <p className='project-desc'>{description}</p>
 
-        <div className='project-tags' aria-label={t.projects.techLabel}>
-          {project.tags.map((tag) => (
-            <span key={tag} className='project-tech'>
-              {tag}
-            </span>
-          ))}
-        </div>
-
         <div className='project-actions'>
-          {project.github ? (
-            <a
-              href={project.github}
-              target='_blank'
-              rel='noreferrer'
-              className='project-action project-action--github'
-              aria-label={`${project.title}: ${t.projects.viewGithub}`}
-            >
-              <GithubMark className='h-4 w-4' />
-              <span>{t.projects.github}</span>
-            </a>
-          ) : (
-            <span className='project-action project-action--unavailable' aria-disabled='true'>
-              {t.projects.github} — unavailable
-            </span>
-          )}
-          {project.demo ? (
-            <a
-              href={project.demo}
-              target='_blank'
-              rel='noreferrer'
-              className='project-action project-action--demo'
-              aria-label={`${project.title}: ${t.projects.viewDemo}`}
-            >
-              <ExternalLink className='h-4 w-4' strokeWidth={1.8} />
-              <span>{t.projects.demo}</span>
-            </a>
-          ) : (
-            <span className='project-action project-action--unavailable' aria-disabled='true'>
-              {t.projects.demo} — unavailable
-            </span>
-          )}
+          <a
+            href={project.github}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='project-action project-action--github'
+            aria-label={`${project.title}: ${t.projects.viewGithub}`}
+          >
+            <GithubMark className='h-4 w-4' />
+            <span>{t.projects.github}</span>
+          </a>
+          <a
+            href={project.demo}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='project-action project-action--demo'
+            aria-label={`${project.title}: ${t.projects.viewDemo}`}
+          >
+            <ExternalLink className='h-4 w-4' strokeWidth={1.8} aria-hidden='true' />
+            <span>{t.projects.demo}</span>
+          </a>
         </div>
       </div>
     </article>
@@ -141,12 +159,32 @@ function ProjectCard({ project, index, t, featured = false }) {
 
 export default function Projects({ t }) {
   const trackRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+
   const scrollTrack = (direction) => {
     const track = trackRef.current;
     if (!track) return;
+
     const card = track.querySelector('.project-card');
-    const distance = card ? card.getBoundingClientRect().width + 24 : 420;
-    track.scrollBy({ left: direction * distance, behavior: 'smooth' });
+    const styles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap) || 24;
+    const distance = card ? card.getBoundingClientRect().width + gap : 420;
+    const isRtl = styles.direction === 'rtl';
+
+    track.scrollBy({
+      left: direction * distance * (isRtl ? -1 : 1),
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+  };
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const position = Math.abs(track.scrollLeft);
+
+    setProgress(maxScroll > 0 ? Math.min(1, Math.max(0, position / maxScroll)) : 0);
   };
 
   return (
@@ -206,42 +244,66 @@ export default function Projects({ t }) {
           </div>
 
           <p className='caption-small hidden shrink-0 md:block' data-reveal>
-            {t.projects.projectLabel} — 04
+            {t.projects.projectLabel} — {PROJECT_COUNT}
           </p>
         </div>
 
-        <div className='projects-track-wrap mt-10 lg:mt-12'>
-          <div
-            ref={trackRef}
-            className='projects-track'
-            aria-label={t.projects.galleryLabel}
-          >
-            {PROJECTS.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                t={t}
-                featured={index === 0}
+        <div className='projects-rail mt-10 lg:mt-12'>
+          <div className='projects-track-wrap'>
+            <div
+              ref={trackRef}
+              className='projects-track'
+              role='region'
+              aria-label={t.projects.galleryLabel}
+              aria-describedby='projects-hint'
+              tabIndex={0}
+              onScroll={handleTrackScroll}
+            >
+              {PROJECTS.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} t={t} />
+              ))}
+            </div>
+          </div>
+
+          <div className='projects-rail-meta' data-reveal style={{ '--reveal-delay': '160ms' }}>
+            <div className='projects-progress' aria-hidden='true'>
+              <span
+                className='projects-progress-fill'
+                style={{ transform: `scaleX(${progress})` }}
               />
-            ))}
+            </div>
+
+            <p id='projects-hint' className='projects-hint'>
+              {t.projects.hint}
+            </p>
           </div>
         </div>
 
-        <div className='projects-foot' data-reveal style={{ '--reveal-delay': '160ms' }}>
+        <div className='projects-foot' data-reveal style={{ '--reveal-delay': '200ms' }}>
           <p className='projects-count' dir='ltr'>
-            © 2026 / 04
+            © 2026 / {PROJECT_COUNT}
           </p>
+
           <div className='projects-controls'>
-            <button type='button' className='icon-btn' onClick={() => scrollTrack(-1)} aria-label={t.projects.prev}>
+            <button
+              type='button'
+              className='icon-btn'
+              onClick={() => scrollTrack(-1)}
+              aria-label={t.projects.prev}
+            >
               <ArrowLeft className='h-4 w-4' aria-hidden='true' />
             </button>
-            <button type='button' className='icon-btn' onClick={() => scrollTrack(1)} aria-label={t.projects.next}>
+            <button
+              type='button'
+              className='icon-btn'
+              onClick={() => scrollTrack(1)}
+              aria-label={t.projects.next}
+            >
               <ArrowRight className='h-4 w-4' aria-hidden='true' />
             </button>
-            <a href={GITHUB_PROFILE} target='_blank' rel='noreferrer' className='projects-link'>
+            <a href={GITHUB_PROFILE} target='_blank' rel='noopener noreferrer' className='projects-link'>
               {t.projects.more}
-              <GithubMark className='h-3.5 w-3.5' aria-hidden='true' />
+              <GithubMark className='h-3.5 w-3.5' />
             </a>
           </div>
         </div>
