@@ -2,8 +2,12 @@ import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import WhatIDo from './components/WhatIDo';
 import Skills from './components/Skills';
+import Education from './components/Education';
+import Experience from './components/Experience';
 import Projects from './components/Projects';
+import WhyWorkWithMe from './components/WhyWorkWithMe';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
@@ -107,8 +111,12 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <Hero t={t} />
         <About t={t} />
+        <WhatIDo t={t} />
         <Skills t={t} />
+        <Education t={t} />
+        <Experience t={t} />
         <Projects t={t} />
+        <WhyWorkWithMe t={t} />
         <Contact t={t} />
       </main>
 

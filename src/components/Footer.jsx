@@ -3,8 +3,7 @@ import { ArrowUp, Mail } from 'lucide-react';
 import GithubMark from './GithubMark';
 
 const GITHUB_URL = 'https://github.com/nouralachgar-cyber';
-// No verified LinkedIn profile URL is available in the existing project data.
-const LINKEDIN_URL = '';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/lachgar-noura-a38611361/';
 const CONTACT_EMAIL = 'nlachgar12@gmail.com';
 
 function LinkedinIcon({ className }) {
@@ -18,8 +17,11 @@ const year = new Date().getFullYear();
 
 export default function Footer({ t }) {
   const navItems = [
+    { id: 'hero', href: '#hero', label: t.nav.home },
     { id: 'about', href: '#about', label: t.nav.about },
     { id: 'skills', href: '#skills', label: t.nav.skills },
+    { id: 'education', href: '#education', label: t.nav.education },
+    { id: 'experience', href: '#experience', label: t.nav.experience },
     { id: 'projects', href: '#projects', label: t.nav.projects },
     { id: 'contact', href: '#contact', label: t.nav.contact },
   ];
@@ -57,31 +59,21 @@ export default function Footer({ t }) {
             <a
               href={GITHUB_URL}
               target='_blank'
-              rel='noreferrer'
+              rel='noopener noreferrer'
               aria-label={t.a11y.viewGithub}
               className='icon-btn'
             >
               <GithubMark className='h-4 w-4' />
             </a>
-            {LINKEDIN_URL ? (
-              <a
-                href={LINKEDIN_URL}
-                target='_blank'
-                rel='noreferrer'
-                aria-label={t.a11y.viewLinkedin}
-                className='icon-btn'
-              >
-                <LinkedinIcon className='h-4 w-4' />
-              </a>
-            ) : (
-              <span
-                className='icon-btn'
-                title='LinkedIn profile URL needs to be configured'
-                aria-label='LinkedIn — profile URL needs to be configured'
-              >
-                <LinkedinIcon className='h-4 w-4' />
-              </span>
-            )}
+            <a
+              href={LINKEDIN_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label={t.a11y.viewLinkedin}
+              className='icon-btn'
+            >
+              <LinkedinIcon className='h-4 w-4' />
+            </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               aria-label={t.a11y.email}

@@ -193,16 +193,19 @@ export default function Hero({ t }) {
                 <div className='hero-orbit' aria-hidden='true' />
 
                 <div className='hero-portrait-frame'>
-                  <img
-                    src='/noura.png'
-                    alt={t.hero.portraitAlt}
-                    width={1086}
-                    height={1448}
-                    loading='eager'
-                    decoding='async'
-                    fetchPriority='high'
-                    className='hero-portrait-photo'
-                  />
+                  <picture className='hero-portrait-picture'>
+                    <source srcSet='/noura.webp' type='image/webp' />
+                    <img
+                      src='/noura.png'
+                      alt={t.hero.portraitAlt}
+                      width={1086}
+                      height={1448}
+                      loading='eager'
+                      decoding='async'
+                      fetchPriority='high'
+                      className='hero-portrait-photo'
+                    />
+                  </picture>
                   <div className='hero-portrait-tint' aria-hidden='true' />
                   <div className='hero-portrait-veil' aria-hidden='true' />
                 </div>

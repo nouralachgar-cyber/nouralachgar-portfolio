@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { Mail, Send, Sparkles } from 'lucide-react';
+import { Briefcase, Mail, Send, Sparkles } from 'lucide-react';
 
 const CONTACT_EMAIL = 'nlachgar12@gmail.com';
 const GITHUB_URL = 'https://github.com/nouralachgar-cyber';
-// No verified LinkedIn profile URL is available in the existing project data.
-const LINKEDIN_URL = '';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/lachgar-noura-a38611361/';
 
 function LinkedinIcon({ className }) {
   return (
@@ -14,8 +13,30 @@ function LinkedinIcon({ className }) {
   );
 }
 
+function ContactPath({ icon: Icon, title, text, points, tone }) {
+  return (
+    <article className={`contact-path contact-path--${tone}`}>
+      <div className='contact-path-head'>
+        <span className='contact-path-icon'>
+          <Icon className='h-4 w-4' strokeWidth={1.7} aria-hidden='true' />
+        </span>
+        <h3 className='contact-path-title'>{title}</h3>
+      </div>
+      <p className='contact-path-text'>{text}</p>
+      <ul className='contact-path-list'>
+        {points.map((point) => (
+          <li key={point}>
+            <span className='contact-path-dot' aria-hidden='true' />
+            {point}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 export default function Contact({ t }) {
-  const [values, setValues] = useState({ name: '', email: '', message: '' });
+  const [values, setValues] = useState({ name: '', email: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
 
@@ -38,6 +59,7 @@ export default function Contact({ t }) {
     const nextErrors = {};
     const trimmedName = values.name.trim();
     const trimmedEmail = values.email.trim();
+    const trimmedSubject = values.subject.trim();
     const trimmedMessage = values.message.trim();
 
     if (trimmedName.length < 2) {
@@ -46,6 +68,10 @@ export default function Contact({ t }) {
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       nextErrors.email = t.contact.errors.email;
+    }
+
+    if (trimmedSubject.length < 2) {
+      nextErrors.subject = t.contact.errors.subject;
     }
 
     if (trimmedMessage.length < 10) {
@@ -58,7 +84,7 @@ export default function Contact({ t }) {
       return;
     }
 
-    const subject = encodeURIComponent(`${t.contact.mailSubject} ${trimmedName}`);
+    const subject = encodeURIComponent(`${t.contact.mailSubject} ${trimmedName} — ${trimmedSubject}`);
     const body = encodeURIComponent(`${trimmedMessage}\n\n— ${trimmedName}\n${trimmedEmail}`);
 
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
@@ -103,13 +129,26 @@ export default function Contact({ t }) {
               <em className='accent-italic'>{t.contact.headingAccent}</em>
             </h2>
 
-            <p className='contact-signal' data-reveal style={{ '--reveal-delay': '160ms' }}>
-              “{t.hero.signal}”
-            </p>
-
-            <p className='contact-direct' data-reveal style={{ '--reveal-delay': '220ms' }}>
+            <p className='contact-direct' data-reveal style={{ '--reveal-delay': '160ms' }}>
               {t.contact.subtext}
             </p>
+
+            <div className='contact-paths' data-reveal style={{ '--reveal-delay': '200ms' }}>
+              <ContactPath
+                icon={Briefcase}
+                title={t.contact.recruiters.title}
+                text={t.contact.recruiters.text}
+                points={t.contact.recruiters.points}
+                tone='recruiter'
+              />
+              <ContactPath
+                icon={Sparkles}
+                title={t.contact.clients.title}
+                text={t.contact.clients.text}
+                points={t.contact.clients.points}
+                tone='client'
+              />
+            </div>
 
             <a
               href={`mailto:${CONTACT_EMAIL}`}
@@ -131,30 +170,23 @@ export default function Contact({ t }) {
               <a
                 href={GITHUB_URL}
                 target='_blank'
-                rel='noreferrer'
+                rel='noopener noreferrer'
                 aria-label={t.a11y.viewGithub}
                 className='contact-pill'
               >
                 GitHub
               </a>
 
-              {LINKEDIN_URL ? (
-                <a
-                  href={LINKEDIN_URL}
-                  target='_blank'
-                  rel='noreferrer'
-                  aria-label={t.a11y.viewLinkedin || t.contact.linkedinLabel}
-                  className='contact-pill'
-                >
-                  <LinkedinIcon className='h-3.5 w-3.5' />
-                  LinkedIn
-                </a>
-              ) : (
-                <span className='contact-pill' title='LinkedIn profile URL needs to be configured'>
-                  <LinkedinIcon className='h-3.5 w-3.5' />
-                  LinkedIn — add profile
-                </span>
-              )}
+              <a
+                href={LINKEDIN_URL}
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-label={t.a11y.viewLinkedin || t.contact.linkedinLabel}
+                className='contact-pill'
+              >
+                <LinkedinIcon className='h-3.5 w-3.5' />
+                LinkedIn
+              </a>
             </div>
           </div>
 
@@ -204,6 +236,24 @@ export default function Contact({ t }) {
                   className='contact-input'
                 />
                 {errorText('email')}
+              </div>
+
+              <div className='contact-field'>
+                <label htmlFor='contact-subject' className='contact-label'>
+                  {t.contact.subject}
+                </label>
+                <input
+                  id='contact-subject'
+                  name='subject'
+                  type='text'
+                  required
+                  value={values.subject}
+                  onChange={handleChange('subject')}
+                  placeholder={t.contact.subjectPlaceholder}
+                  aria-invalid={Boolean(errors.subject)}
+                  className='contact-input'
+                />
+                {errorText('subject')}
               </div>
 
               <div className='contact-field'>

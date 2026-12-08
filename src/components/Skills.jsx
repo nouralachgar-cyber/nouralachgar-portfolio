@@ -1,28 +1,39 @@
 import React from 'react';
-import { Database, Layout, Sparkles, Wrench } from 'lucide-react';
+import { BrainCircuit, Database, Layout, PenTool, Server, Sparkles } from 'lucide-react';
 import SectionHeading from './SectionHeading';
+import TechMark from './TechMark';
 
 const SKILL_GROUPS = [
   {
     key: 'frontend',
     icon: Layout,
-    skills: ['React', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS'],
+    skills: ['React', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Tailwind CSS', 'Three.js'],
   },
   {
     key: 'backend',
-    icon: Database,
-    skills: ['Node.js', 'Express', 'MongoDB', 'REST APIs'],
+    icon: Server,
+    skills: ['Node.js', 'Express', 'REST APIs'],
   },
   {
-    key: 'tools',
-    icon: Wrench,
-    skills: ['Git', 'GitHub', 'Figma', 'VS Code', 'Three.js', 'Vite'],
+    key: 'databases',
+    icon: Database,
+    skills: ['MongoDB'],
+  },
+  {
+    key: 'aiTools',
+    icon: BrainCircuit,
+    skills: ['AI Integration', 'Git', 'GitHub', 'VS Code', 'Vite'],
+  },
+  {
+    key: 'design',
+    icon: PenTool,
+    skills: ['Figma', 'UI Design', 'Responsive Design'],
   },
 ];
 
 export default function Skills({ t }) {
   return (
-    <section id='skills' aria-labelledby='skills-title' className='section'>
+    <section id='skills' aria-labelledby='skills-title' className='section section--muted'>
       <span className='section-rule top-0' aria-hidden='true' />
 
       <div className='shell'>
@@ -44,7 +55,7 @@ export default function Skills({ t }) {
                 key={group.key}
                 className='skill-card'
                 data-reveal
-                style={{ '--reveal-delay': 100 + index * 110 + 'ms' }}
+                style={{ '--reveal-delay': 100 + index * 90 + 'ms' }}
               >
                 <div className='skill-card-head'>
                   <div className='skill-card-title-wrap'>
@@ -67,7 +78,10 @@ export default function Skills({ t }) {
                 <ul className='skill-chips' aria-label={copy.title}>
                   {group.skills.map((skill) => (
                     <li key={skill}>
-                      <span className='skill-chip'>{skill}</span>
+                      <span className='skill-chip'>
+                        <TechMark name={skill} />
+                        {skill}
+                      </span>
                     </li>
                   ))}
                 </ul>

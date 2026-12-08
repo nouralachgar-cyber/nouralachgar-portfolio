@@ -12,6 +12,7 @@ const PROJECTS = [
     screenshot: '/images/web1.png',
     github: 'https://github.com/nouralachgar-cyber/EduFanor',
     demo: 'https://edu-fanor-client.vercel.app/',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Three.js'],
   },
   {
     id: 'nebras',
@@ -20,6 +21,7 @@ const PROJECTS = [
     screenshot: '/images/web2.png',
     github: 'https://github.com/nouralachgar-cyber/nebras-coffee',
     demo: 'https://nebras-coffee.vercel.app/',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
   },
   {
     id: 'maladh',
@@ -28,6 +30,7 @@ const PROJECTS = [
     screenshot: '/images/web3.png',
     github: 'https://github.com/nouralachgar-cyber/maladh',
     demo: 'https://maladh-three.vercel.app/',
+    tech: ['React', 'Vite', 'Tailwind CSS'],
   },
   {
     id: 'igeddign',
@@ -36,6 +39,7 @@ const PROJECTS = [
     screenshot: '/images/web4.png',
     github: 'https://github.com/nouralachgar-cyber/Igeddign',
     demo: 'https://igeddign.vercel.app/',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Font Awesome'],
   },
   {
     id: 'matchmycv',
@@ -44,6 +48,7 @@ const PROJECTS = [
     screenshot: '/images/web5.png',
     github: 'https://github.com/nouralachgar-cyber/MatchMyCv',
     demo: 'https://match-my-cv-noura-lachgar.vercel.app/',
+    tech: ['React', 'Tailwind CSS', 'Express', 'MongoDB', 'Groq API'],
   },
   {
     id: 'harawkan',
@@ -52,6 +57,7 @@ const PROJECTS = [
     screenshot: '/images/web6.png',
     github: 'https://github.com/nouralachgar-cyber/harawkan-tulips',
     demo: 'https://harawkan-tulips.vercel.app/',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS'],
   },
   {
     id: 'nouraPortfolio',
@@ -60,6 +66,7 @@ const PROJECTS = [
     screenshot: '/images/web7.png',
     github: 'https://github.com/nouralachgar-cyber/noura-portfolio',
     demo: 'https://noura-portfolio-chi.vercel.app/',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
   },
 ];
 
@@ -73,85 +80,143 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function ProjectCard({ project, index, t }) {
+function ProjectMedia({ project, number, t, badge = false }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const number = String(index + 1).padStart(2, '0');
-  const description = t.projects.descriptions[project.id];
+
+  return (
+    <div className='project-media'>
+      {imageFailed ? (
+        <div
+          className='project-fallback'
+          role='img'
+          aria-label={`${project.title} — ${t.projects.previewFallback}`}
+        >
+          <span className='project-fallback-grid' aria-hidden='true' />
+          <span className='project-fallback-num' aria-hidden='true' dir='ltr'>
+            {number}
+          </span>
+          <span className='project-fallback-title' aria-hidden='true'>
+            {project.title}
+          </span>
+          <span className='project-fallback-note' aria-hidden='true'>
+            {t.projects.previewFallback}
+          </span>
+        </div>
+      ) : (
+        <img
+          src={project.screenshot}
+          alt={`${project.title} — ${t.projects.previewAlt}`}
+          loading={number === '01' ? 'eager' : 'lazy'}
+          decoding='async'
+          onError={() => setImageFailed(true)}
+        />
+      )}
+
+      <div className='project-overlay' aria-hidden='true' />
+
+      <div className='project-media-top'>
+        <span className='project-index' dir='ltr' aria-hidden='true'>
+          {number}
+        </span>
+        {badge ? (
+          <span className='project-badge'>
+            <span className='project-badge-dot' aria-hidden='true' />
+            {t.projects.featured}
+          </span>
+        ) : (
+          <span className='project-category'>{t.projects.categories[project.category]}</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ProjectActions({ project, t }) {
+  return (
+    <div className='project-actions'>
+      <a
+        href={project.github}
+        target='_blank'
+        rel='noopener noreferrer'
+        className='project-action project-action--github'
+        aria-label={`${project.title}: ${t.projects.viewGithub}`}
+      >
+        <GithubMark className='h-4 w-4' />
+        <span>{t.projects.github}</span>
+      </a>
+      <a
+        href={project.demo}
+        target='_blank'
+        rel='noopener noreferrer'
+        className='project-action project-action--demo'
+        aria-label={`${project.title}: ${t.projects.viewDemo}`}
+      >
+        <ExternalLink className='h-4 w-4' strokeWidth={1.8} aria-hidden='true' />
+        <span>{t.projects.demo}</span>
+      </a>
+    </div>
+  );
+}
+
+function ProjectTags({ project, t }) {
+  return (
+    <ul className='project-tags' aria-label={t.projects.techLabel}>
+      {project.tech.map((tech) => (
+        <li key={tech}>
+          <span className='project-tech'>{tech}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ProjectSpotlight({ project, t }) {
+  return (
+    <article className='project-spotlight' data-reveal>
+      <ProjectMedia project={project} number='01' t={t} badge />
+
+      <div className='spotlight-body'>
+        <div className='spotlight-kicker'>
+          <span className='spotlight-kicker-rule' aria-hidden='true' />
+          <span>{t.projects.featured}</span>
+        </div>
+
+        <h3 className='spotlight-title'>{project.title}</h3>
+        <p className='spotlight-desc'>{t.projects.descriptions[project.id]}</p>
+
+        <ProjectTags project={project} t={t} />
+        <ProjectActions project={project} t={t} />
+      </div>
+    </article>
+  );
+}
+
+function ProjectCard({ project, index, t }) {
+  // The spotlight owns number 01, so the carousel starts at 02.
+  const number = String(index + 2).padStart(2, '0');
 
   return (
     <article
       className='project-card'
       data-reveal
-      style={{ '--reveal-delay': `${120 + index * 70}ms` }}
+      style={{ '--reveal-delay': `${100 + index * 60}ms` }}
     >
-      <div className='project-media'>
-        {imageFailed ? (
-          <div
-            className='project-fallback'
-            role='img'
-            aria-label={`${project.title} — ${t.projects.previewFallback}`}
-          >
-            <span className='project-fallback-grid' aria-hidden='true' />
-            <span className='project-fallback-num' aria-hidden='true' dir='ltr'>
-              {number}
-            </span>
-            <span className='project-fallback-title' aria-hidden='true'>
-              {project.title}
-            </span>
-            <span className='project-fallback-note' aria-hidden='true'>
-              {t.projects.previewFallback}
-            </span>
-          </div>
-        ) : (
-          <img
-            src={project.screenshot}
-            alt={`${project.title} — ${t.projects.previewAlt}`}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding='async'
-            onError={() => setImageFailed(true)}
-          />
-        )}
-
-        <div className='project-overlay' aria-hidden='true' />
-
-        <div className='project-media-top'>
-          <span className='project-index' dir='ltr' aria-hidden='true'>
-            {number}
-          </span>
-          <span className='project-category'>{t.projects.categories[project.category]}</span>
-        </div>
-      </div>
+      <ProjectMedia project={project} number={number} t={t} />
 
       <div className='project-body'>
         <div className='project-title-row'>
           <h3 className='project-title'>{project.title}</h3>
-          <ArrowUpRight className='project-title-arrow' size={17} strokeWidth={1.7} aria-hidden='true' />
+          <ArrowUpRight
+            className='project-title-arrow'
+            size={17}
+            strokeWidth={1.7}
+            aria-hidden='true'
+          />
         </div>
 
-        <p className='project-desc'>{description}</p>
-
-        <div className='project-actions'>
-          <a
-            href={project.github}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='project-action project-action--github'
-            aria-label={`${project.title}: ${t.projects.viewGithub}`}
-          >
-            <GithubMark className='h-4 w-4' />
-            <span>{t.projects.github}</span>
-          </a>
-          <a
-            href={project.demo}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='project-action project-action--demo'
-            aria-label={`${project.title}: ${t.projects.viewDemo}`}
-          >
-            <ExternalLink className='h-4 w-4' strokeWidth={1.8} aria-hidden='true' />
-            <span>{t.projects.demo}</span>
-          </a>
-        </div>
+        <p className='project-desc'>{t.projects.descriptions[project.id]}</p>
+        <ProjectTags project={project} t={t} />
+        <ProjectActions project={project} t={t} />
       </div>
     </article>
   );
@@ -160,6 +225,7 @@ function ProjectCard({ project, index, t }) {
 export default function Projects({ t }) {
   const trackRef = useRef(null);
   const [progress, setProgress] = useState(0);
+  const [featured, ...gallery] = PROJECTS;
 
   const scrollTrack = (direction) => {
     const track = trackRef.current;
@@ -249,6 +315,15 @@ export default function Projects({ t }) {
         </div>
 
         <div className='projects-rail mt-10 lg:mt-12'>
+          <ProjectSpotlight project={featured} t={t} />
+
+          <div className='projects-gallery-head' data-reveal style={{ '--reveal-delay': '120ms' }}>
+            <h3 className='projects-gallery-title'>{t.projects.galleryLabel}</h3>
+            <span className='projects-gallery-count' dir='ltr' aria-hidden='true'>
+              02 — {PROJECT_COUNT}
+            </span>
+          </div>
+
           <div className='projects-track-wrap'>
             <div
               ref={trackRef}
@@ -259,7 +334,7 @@ export default function Projects({ t }) {
               tabIndex={0}
               onScroll={handleTrackScroll}
             >
-              {PROJECTS.map((project, index) => (
+              {gallery.map((project, index) => (
                 <ProjectCard key={project.id} project={project} index={index} t={t} />
               ))}
             </div>

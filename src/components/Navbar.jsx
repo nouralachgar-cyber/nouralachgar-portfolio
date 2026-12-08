@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 
-const sectionIds = ['about', 'skills', 'projects', 'contact'];
+const sectionIds = ['hero', 'about', 'skills', 'education', 'experience', 'projects', 'contact'];
 
 function Controls({ t, theme, lang, toggleTheme, toggleLang, large = false }) {
   const themeLabel = theme === 'dark' ? t.a11y.toLight : t.a11y.toDark;
@@ -47,8 +47,11 @@ export default function Navbar({ theme, lang, toggleTheme, toggleLang, t }) {
   const menuId = 'mobile-navigation-menu';
 
   const navItems = [
+    { id: 'hero', href: '#hero', label: t.nav.home },
     { id: 'about', href: '#about', label: t.nav.about },
     { id: 'skills', href: '#skills', label: t.nav.skills },
+    { id: 'education', href: '#education', label: t.nav.education },
+    { id: 'experience', href: '#experience', label: t.nav.experience },
     { id: 'projects', href: '#projects', label: t.nav.projects },
     { id: 'contact', href: '#contact', label: t.nav.contact },
   ];
