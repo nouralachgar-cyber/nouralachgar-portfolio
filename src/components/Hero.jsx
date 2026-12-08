@@ -215,7 +215,7 @@ export default function Hero({ t }) {
                     N
                   </span>
                   <span className='hero-chip-copy'>
-                    <span dir='ltr' className='hero-chip-name'>
+                    <span dir='auto' className='hero-chip-name'>
                       {t.hero.name}
                     </span>
                     <span className='hero-chip-role'>{t.hero.role}</span>

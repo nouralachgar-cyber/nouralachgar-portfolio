@@ -35,8 +35,8 @@ export default function Footer({ t }) {
               <span className='footer-brand-mark' aria-hidden='true'>
                 N
               </span>
-              <span dir='ltr' className='footer-brand-name'>
-                Noura Lachgar<span className='text-champagne'>.</span>
+              <span dir='auto' className='footer-brand-name'>
+                {t.hero.name}<span className='text-champagne'>.</span>
               </span>
             </a>
             <p className='footer-tagline'>{t.footer.tagline}</p>
@@ -90,7 +90,7 @@ export default function Footer({ t }) {
 
         <div className='footer-bottom'>
           <p>
-            <span dir='ltr'>© {year} Noura Lachgar.</span> {t.footer.rights}
+            <span dir='auto'>© {year} {t.hero.name}.</span> {t.footer.rights}
           </p>
           <span className='footer-signal'>
             <span className='footer-signal-dot' aria-hidden='true' />

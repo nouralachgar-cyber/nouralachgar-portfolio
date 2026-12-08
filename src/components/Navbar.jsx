@@ -151,10 +151,10 @@ export default function Navbar({ theme, lang, toggleTheme, toggleLang, t }) {
               <span className='nav-brand-dot' />
             </span>
             <span className='nav-brand-text'>
-              <span className='nav-brand-name' dir='ltr'>
-                Noura Lachgar
+              <span className='nav-brand-name' dir='auto'>
+                {t.hero.name}
               </span>
-              <span className='nav-brand-role'>Portfolio</span>
+              <span className='nav-brand-role'>{t.nav.brandRole}</span>
             </span>
           </a>
 

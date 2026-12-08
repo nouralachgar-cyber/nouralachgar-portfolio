@@ -7,7 +7,7 @@ export const translations = {
     },
     a11y: {
       skip: 'Skip to content',
-      home: 'Noura — Home',
+      home: 'Noura Lachgar — Home',
       primaryNav: 'Primary navigation',
       footerNav: 'Footer navigation',
       openMenu: 'Open navigation menu',
@@ -16,9 +16,9 @@ export const translations = {
       toLight: 'Switch to light mode',
       toDark: 'Switch to dark mode',
       switchLang: 'Switch language to Arabic',
-      viewGithub: 'Open Noura’s GitHub profile',
-      viewLinkedin: 'Open Noura’s LinkedIn profile',
-      email: 'Send an email to Noura',
+      viewGithub: 'Open Noura Lachgar’s GitHub profile',
+      viewLinkedin: 'Open Noura Lachgar’s LinkedIn profile',
+      email: 'Send an email to Noura Lachgar',
       backToTop: 'Back to top',
       external: 'Opens in a new tab',
       socials: 'Social links',
@@ -32,10 +32,11 @@ export const translations = {
       projects: 'Projects',
       contact: 'Contact',
       settings: 'Settings',
+      brandRole: 'Portfolio',
       cta: 'Let’s talk',
     },
     hero: {
-      eyebrow: 'Hello, I’m Noura',
+      eyebrow: 'Hello, I’m Noura Lachgar',
       heading: 'I build intelligent web experiences.',
       headingLines: [
         [{ text: 'I build' }, { text: 'intelligent', italic: true }],
@@ -58,7 +59,7 @@ export const translations = {
       eyebrow: 'Philosophy',
       heading: 'A little about',
       headingAccent: 'how I build.',
-      text: 'I’m Noura, a full-stack web developer who enjoys turning ideas into useful, thoughtful digital experiences. I work across the front end and back end, and I’m especially curious about how AI can make products smarter without losing the human touch. My background combines a Bac SVT, full-stack web development training with AI integration, and volunteering with the Moroccan Red Crescent. I learn best by building, testing, and refining real projects.',
+      text: 'I’m Noura Lachgar, a full-stack web developer who enjoys turning ideas into useful, thoughtful digital experiences. I work across the front end and back end, and I’m especially curious about how AI can make products smarter without losing the human touch. My background combines a Bac SVT, full-stack web development training with AI integration, and volunteering with the Moroccan Red Crescent. I learn best by building, testing, and refining real projects.',
       quote: 'The smallest details are often what make an experience memorable.',
       qualities: {
         curious: 'Curious by nature',
@@ -380,13 +381,13 @@ export const translations = {
 
   ar: {
     meta: {
-      title: 'نورة لشقر — مطوّرة ويب متكاملة ومصمّمة',
+      title: 'نورا لشكر — مطوّرة ويب متكاملة ومصمّمة',
       description:
-        'نورة لشقر، مطوّرة ويب متكاملة من المغرب، تبني تجارب رقمية مدروسة ومتجاوبة مع دمج الذكاء الاصطناعي والتصميم الإبداعي والكود النظيف.',
+        'نورا لشكر، مطوّرة ويب متكاملة من المغرب، تبني تجارب رقمية مدروسة ومتجاوبة مع دمج الذكاء الاصطناعي والتصميم الإبداعي والكود النظيف.',
     },
     a11y: {
       skip: 'انتقال إلى المحتوى',
-      home: 'نورة — الرئيسية',
+      home: 'نورا لشكر — الرئيسية',
       primaryNav: 'التنقل الرئيسي',
       footerNav: 'روابط التذييل',
       openMenu: 'فتح قائمة التنقل',
@@ -395,9 +396,9 @@ export const translations = {
       toLight: 'التبديل إلى الوضع الفاتح',
       toDark: 'التبديل إلى الوضع الداكن',
       switchLang: 'التبديل إلى اللغة الإنجليزية',
-      viewGithub: 'فتح حساب نورة على GitHub',
-      viewLinkedin: 'فتح حساب نورة على LinkedIn',
-      email: 'إرسال بريد إلكتروني إلى نورة',
+      viewGithub: 'فتح حساب نورا لشكر على GitHub',
+      viewLinkedin: 'فتح حساب نورا لشكر على LinkedIn',
+      email: 'إرسال بريد إلكتروني إلى نورا لشكر',
       backToTop: 'العودة إلى الأعلى',
       external: 'يفتح في نافذة جديدة',
       socials: 'روابط التواصل',
@@ -411,10 +412,11 @@ export const translations = {
       projects: 'المشاريع',
       contact: 'تواصل',
       settings: 'الإعدادات',
+      brandRole: 'معرض الأعمال',
       cta: 'لنتحدث',
     },
     hero: {
-      eyebrow: 'مرحباً، أنا نورة',
+      eyebrow: 'مرحباً، أنا نورا لشكر',
       heading: 'أبني تجارب ويب ذكية.',
       headingLines: [
         [{ text: 'أبني' }, { text: 'تجارب ويب', italic: true }],
@@ -424,12 +426,12 @@ export const translations = {
         'مطوّرة ويب متكاملة من المغرب، أجمع بين الكود النظيف والتصميم المدروس واهتمام متنامٍ بدمج الذكاء الاصطناعي لبناء منتجات رقمية مفيدة.',
       ctaPrimary: 'استكشف مشاريعي',
       ctaSecondary: 'تواصل معي',
-      name: 'Noura Lachgar',
+      name: 'نورا لشكر',
       role: 'مطوّرة ويب متكاملة',
       signal: 'ذكاء × تصميم × كود',
       availability: 'متاحة لفرص التدريب والمشاريع الحرة',
       location: 'المغرب',
-      portraitAlt: 'صورة نورة لشقر، مطوّرة ويب متكاملة',
+      portraitAlt: 'صورة نورا لشكر، مطوّرة ويب متكاملة',
       scroll: 'مرّر للاستكشاف',
     },
     about: {
@@ -437,7 +439,7 @@ export const translations = {
       eyebrow: 'الفلسفة',
       heading: 'قليلاً عن',
       headingAccent: 'طريقتي في البناء.',
-      text: 'أنا نورة، مطوّرة ويب متكاملة أستمتع بتحويل الأفكار إلى تجارب رقمية مفيدة ومدروسة. أعمل على الواجهة والخلفية معاً، ويشغلني خصوصاً كيف يمكن للذكاء الاصطناعي أن يجعل المنتجات أذكى دون أن يفقدها اللمسة الإنسانية. يجمع مساري بين بكالوريا علوم الحياة والأرض، وتدريب في تطوير الويب المتكامل مع دمج الذكاء الاصطناعي، وتطوّع مع الهلال الأحمر المغربي. أتعلّم أفضل بالبناء والاختبار وتحسين مشاريع حقيقية.',
+      text: 'أنا نورا لشكر، مطوّرة ويب متكاملة أستمتع بتحويل الأفكار إلى تجارب رقمية مفيدة ومدروسة. أعمل على الواجهة والخلفية معاً، ويشغلني خصوصاً كيف يمكن للذكاء الاصطناعي أن يجعل المنتجات أذكى دون أن يفقدها اللمسة الإنسانية. يجمع مساري بين بكالوريا علوم الحياة والأرض، وتدريب في تطوير الويب المتكامل مع دمج الذكاء الاصطناعي، وتطوّع مع الهلال الأحمر المغربي. أتعلّم أفضل بالبناء والاختبار وتحسين مشاريع حقيقية.',
       quote: 'أصغر التفاصيل هي ما يجعل التجربة جديرة بالتذكّر.',
       qualities: {
         curious: 'شغوفة بالاكتشاف',
@@ -445,7 +447,7 @@ export const translations = {
         learning: 'تعلّم مستمر',
         ux: 'تركيز على تجربة المستخدم',
       },
-      signature: 'نورة',
+      signature: 'نورا لشكر',
       signatureRole: 'مطوّرة ويب متكاملة',
       meta: {
         basedInLabel: 'الموقع',

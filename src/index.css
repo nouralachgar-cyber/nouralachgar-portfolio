@@ -735,6 +735,12 @@ html.dark .nav-root.is-scrolled .nav-frame {
   letter-spacing: -0.01em;
 }
 
+html[dir='rtl'] .nav-brand-name {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
 .nav-brand-role {
   display: block;
   margin-top: 0.2rem;
@@ -1375,6 +1381,11 @@ html:not(.dark) .hero-portrait-veil {
   font-family: 'Fraunces', serif;
   font-size: 0.72rem;
   color: rgb(var(--ink-rgb));
+}
+
+html[dir='rtl'] .hero-chip-name {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.8rem;
 }
 
 .hero-chip-role {
@@ -3473,6 +3484,11 @@ html[dir='rtl'] .contact-path-title {
   font-size: 1.1rem;
   color: rgb(var(--ink-rgb));
   transition: color 0.3s ease;
+}
+
+html[dir='rtl'] .footer-brand-name {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 1.15rem;
 }
 
 .footer-brand-link:hover .footer-brand-name {
